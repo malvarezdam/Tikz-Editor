@@ -1,0 +1,6 @@
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[inner sep=0pt] (foto) at (0,0) {\includegraphics[width=5cm]{figs/montaje.png}};
+\node[draw, thick, inner sep=0, rotate=10] (det) at (7,1) {\includegraphics[width=3cm,height=2cm]{detalle}};
+\draw[-{Stealth}, red] (foto) -- node[above] {ampliación} (det);
+\node[fill=white, opacity=.8] at (0,-1) {Láser};
+\end{tikzpicture}

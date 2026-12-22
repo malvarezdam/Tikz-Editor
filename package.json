@@ -1,0 +1,40 @@
+{
+  "name": "tikz-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editor gráfico de escritorio que exporta figuras a TikZ y pgfplots",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "skill": "node skill/build.mjs",
+    "dist": "electron-vite build && electron-builder --win --config builder.config.mjs"
+  },
+  "dependencies": {
+    "immer": "11.2.14",
+    "katex": "0.19.1",
+    "mathjs": "15.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@types/katex": "0.16.8",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true
+  }
+}

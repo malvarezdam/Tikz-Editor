@@ -1,0 +1,16 @@
+% Barras con nombres, dispersión logarítmica y polares
+\begin{tikzpicture}
+\begin{axis}[at={(0cm,0cm)}, ybar, width=8cm, height=6cm, ymin=0, enlargelimits=0.15,
+  symbolic x coords={Enero,Febrero,Marzo}, xtick=data, ylabel={Ventas}, legend pos=north west]
+\addplot coordinates {(Enero,20) (Febrero,35) (Marzo,28)};
+\addplot[fill=orange!60] coordinates {(Enero,15) (Febrero,22) (Marzo,40)};
+\legend{2025,2026}
+\end{axis}
+\begin{axis}[at={(10cm,0cm)}, xmode=log, ymode=log, xmin=1, xmax=1000, ymin=0.1, ymax=100, grid=both, width=7cm]
+\addplot[only marks, mark=o, red] coordinates {(1,0.2) (10,2) (100,15) (900,80)};
+\addplot[domain=1:1000, samples=50, thick] {x/8};
+\end{axis}
+\begin{polaraxis}[at={(4cm,-9cm)}]
+\addplot[domain=0:360, samples=180, blue] {abs(sin(2*x))};
+\end{polaraxis}
+\end{tikzpicture}

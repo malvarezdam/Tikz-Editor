@@ -1,0 +1,24 @@
+\begin{tikzpicture}[thick]
+  \pic (Q) at (0,0) {npn};
+  \node[right] at (0.6,0) {$Q_1$};
+  \pic[rotate=90] (RC) at (0.5,2.25) {resistencia} node[left] at (0.25,2.25) {$R_C$};
+  \pic[rotate=90] (RE) at (0.5,-2.25) {resistencia} node[left] at (0.25,-2.25) {$R_E$};
+  \pic[rotate=90] (R1) at (-1.5,2.25) {resistencia} node[left] at (-1.75,2.25) {$R_1$};
+  \pic[rotate=90] (R2) at (-1.5,-2.25) {resistencia} node[left] at (-1.75,-2.25) {$R_2$};
+  \pic (Ci) at (-3.5,0) {condensador} node[above] at (-3.5,0.5) {$C_i$};
+  \pic (Co) at (2.5,1) {condensador} node[above] at (2.5,1.5) {$C_o$};
+  \pic (T) at (0.5,-4) {tierra};
+  \pic (V) at (0.5,3.75) {alimentacion} node[above] at (0.5,4) {$V_{CC}$};
+  \draw (RC-b) -- (V-a);
+  \draw (R1-b) |- (0.5,3.375);
+  \draw (RC-a) -- (Q-c);
+  \draw (RE-b) -- (Q-e);
+  \draw (Ci-b) -- (Q-b);
+  \draw (R1-a) -- (R2-b);
+  \draw (RE-a) -- (T-a);
+  \draw (R2-a) |- (0.5,-3.375);
+  \draw (Co-a) -- (0.5,1);
+  \draw (Ci-a) -- (-5,0) node[left] {$v_i$};
+  \draw (Co-b) -- (4,1) node[right] {$v_o$};
+  \foreach \p in {(-1.5,0),(0.5,1),(0.5,3.375),(0.5,-3.375)} \fill \p circle (1.5pt);
+\end{tikzpicture}

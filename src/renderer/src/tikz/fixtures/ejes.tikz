@@ -1,0 +1,14 @@
+\pgfplotsset{compat=1.18}
+\begin{tikzpicture}
+\begin{axis}[
+    title={Solubilidad de CuSO$_4$}, xlabel={Temperatura (C)}, ylabel={$S(T)$},
+    xmin=0, xmax=100, ymin=0, xtick={0,20,...,100},
+    legend pos=north west, ymajorgrids=true, xmajorgrids=true, width=9cm, height=7cm
+]
+\addplot[color=blue, mark=square] coordinates {(0,23.1)(10,27.5)(20,32)(30,37.8)(40,44.6)(60,61.8)(80,83.8)(100,114)};
+\addplot[red, thick, domain=0:100] {20+0.01*x^2};
+\addplot {50+20*sin(4*x)};
+\legend{datos, $20+x^2/100$}
+\addplot coordinates {(0,100) (100,0)};
+\end{axis}
+\end{tikzpicture}

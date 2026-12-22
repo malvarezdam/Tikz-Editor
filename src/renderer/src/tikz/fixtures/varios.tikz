@@ -1,0 +1,16 @@
+\usetikzlibrary{decorations.pathreplacing,shapes,matrix}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+\def\n{5}
+\foreach \s in {1,...,\n}
+{
+  \node[draw, circle] (c\s) at ({360/\n * (\s - 1)}:2.5cm) {$\s$};
+  \draw[->, >=latex] ({360/\n * (\s - 1)+12}:2.5cm) arc ({360/\n * (\s - 1)+12}:{360/\n * (\s)-12}:2.5cm);
+}
+\draw (c1) -- (c3) node[midway, sloped, above] {cuerda};
+\draw (5,0) .. controls +(1,0) and +(-1,0) .. (7,2) to[out=90,in=180] (8,3);
+\draw[decorate,decoration={brace,amplitude=5pt}] (5,-1) -- (8,-1) node [midway,yshift=10pt] {\footnotesize largo};
+\node[draw, label=above:{arriba}, label={[red]right:$d$}] at (6,-2) {Caja \\ dos};
+\draw[|-|] (5,-3) -- node[fill=white] {$\ell$} (8,-3);
+\draw[fill=orange!40] (6,1) rectangle ++(1,-1.5);
+\filldraw[draw=blue, fill=cyan!30, rotate around={20:(9,1)}] (8.5,0.5) rectangle (9.5,1.5);
+\end{tikzpicture}

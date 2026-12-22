@@ -1,0 +1,7 @@
+\begin{tikzpicture}[scale=1.2, transform shape, >=Latex, res/.style={draw, minimum width=1cm, minimum height=4mm, fill=white}]
+\draw[thick] (0,0) -- (0,3) -- node[res, midway] {$R_1$} (4,3) -- node[res, midway, rotate=90] {$R_2$} (4,0) -- cycle;
+\foreach \y in {0,3} \fill (4,\y) circle (1.5pt);
+\node[circle, draw, fill=yellow!20, minimum size=1cm] (V) at (0,1.5) {$V$};
+\draw[->, blue] (1.2,2.2) arc[start angle=150, end angle=-120, radius=0.6] node[right] {$i(t)$};
+\draw[dashed, |<->|] (5,0) -- node[right] {$V_{\mathrm{out}}$} (5,3);
+\end{tikzpicture}

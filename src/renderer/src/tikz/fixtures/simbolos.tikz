@@ -1,0 +1,21 @@
+% \usepackage{tikz}
+\begin{tikzpicture}[
+  fuente_tension/.pic={\draw[pic actions] (0,0) circle (.4); \draw (-1,0) -- (-.4,0) (.4,0) -- (1,0); \node[font=\scriptsize] at (-0.2,0) {$+$}; \node[font=\scriptsize] at (0.2,0) {$-$}; \path (-1,0) coordinate (-a) (1,0) coordinate (-b);},
+  resistencia/.pic={\draw (-1,0) -- (-.5,0) -- (-.42,.15) -- (-.25,-.15) -- (-.08,.15) -- (.08,-.15) -- (.25,.15) -- (.42,-.15) -- (.5,0) -- (1,0); \path (-1,0) coordinate (-a) (1,0) coordinate (-b);},
+  bobina/.pic={\draw (-1,0) -- (-.6,0) arc (180:0:.15) arc (180:0:.15) arc (180:0:.15) arc (180:0:.15) -- (1,0); \path (-1,0) coordinate (-a) (1,0) coordinate (-b);},
+  condensador/.pic={\draw (-1,0) -- (-.08,0) (.08,0) -- (1,0) (-.08,-.3) -- (-.08,.3) (.08,-.3) -- (.08,.3); \path (-1,0) coordinate (-a) (1,0) coordinate (-b);},
+  npn/.pic={\draw (-.5,0) -- (0,0) (0,-.35) -- (0,.35) (0,.15) -- (.5,.45) -- (.5,.75) (0,-.15) -- (.5,-.45) -- (.5,-.75); \fill[fill=.] (.45,-.42) -- (.34,-.273) -- (.268,-.393) -- cycle; \path (-0.5,0) coordinate (-b) (0.5,0.75) coordinate (-c) (0.5,-0.75) coordinate (-e);},
+  tierra/.pic={\draw (0,.5) -- (0,0) (-.4,0) -- (.4,0) (-.25,-.14) -- (.25,-.14) (-.1,-.28) -- (.1,-.28); \path (0,0.5) coordinate (-a);}
+]
+  \pic[rotate=90] (n1) at (0,0) {fuente_tension} node[left] at (-0.5,0) {$V$};
+  \pic (n2) at (2,1.5) {resistencia} node[above] at (2,1.75) {$R_1$};
+  \pic[xscale=-1] (n3) at (5,1.5) {bobina} node[above] at (5,1.75) {$L$};
+  \pic[rotate=-90] (n4) at (7,0) {condensador} node[right] at (7.5,0) {$C$};
+  \pic[rotate=37, xscale=-2] (n5) at (3.5,-1.5) {npn};
+  \pic (n6) at (0,-2) {tierra};
+  \draw (n1-b) |- (n2-a);
+  \draw (n2-b) -| (n3-b);
+  \draw (n3-a) -| (n4-a);
+  \draw (n1-a) -| (n6-a);
+  \draw (n4-b) |- (n5-c);
+\end{tikzpicture}

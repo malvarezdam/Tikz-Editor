@@ -1,0 +1,15 @@
+\usetikzlibrary{shapes,arrows,positioning}
+\tikzstyle{block} = [rectangle, draw, fill=blue!20, text width=5em, text centered, rounded corners, minimum height=4em]
+\tikzstyle{line} = [draw, -latex']
+\begin{tikzpicture}[node distance = 3cm, auto]
+    % Place nodes
+    \node [block] (init) {initialize model};
+    \node [draw, ellipse, fill=red!20, left of=init] (expert) {expert};
+    \node [block, below of=init] (identify) {identify candidate models};
+    \node [block, left of=identify] (update) {update model $x^2$};
+    \path [line] (init) -- (identify);
+    \path [line] (identify) -- node [near start] {yes} (update);
+    \path [line,dashed] (expert) -- (init);
+    \path [line] (update) |- node [near start] {no} (init.south west);
+    \draw[->, thick, red] (update) to[bend right] node[below] {vuelta} (identify);
+\end{tikzpicture}

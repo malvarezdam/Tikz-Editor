@@ -1,0 +1,17 @@
+\begin{circuitikz}[american, thick]
+\node[and port](a) at (0,2) {};
+\node[nor port](b) at (0,0) {};
+\node[xor port, number inputs=2](c) at (3,1) {$X$};
+\draw (a.out) -| (c.in 1);
+\draw (b.out) -| (c.in 2);
+\draw (a.in 1) to[short, -o] ++(-1,0) node[left]{$A$};
+\draw (c.out) -- ++(1,0) node[not port, anchor=in](n){};
+\node[flipflop D](f) at (8,1){};
+\node[flipflop JK] at (12,1){};
+\node[transformer core](t) at (2,-3){T};
+\draw (t.A1) -- ++(-1,0) to[battery1, l_=$9\,\mathrm{V}$] ++(0,-2.1) -- (t.A2);
+\draw (t.B1) to[lamp] (4.5,-1.95) to[switch] (6.5,-1.95) node[circ]{};
+\draw[blue] (6.5,-3) to[european resistor, l=\SI{10}{\ohm}] (8,-3) to[pR=$P$, mirror, n=P] (10,-3) (P.wiper) -- ++(0,-.5) to[vR] ++(2,0) to[ammeter] ++(2,0);
+\draw (8,-5) to[thermistor] (10,-5);
+\draw (7,-6) -- (P.wiper);
+\end{circuitikz}

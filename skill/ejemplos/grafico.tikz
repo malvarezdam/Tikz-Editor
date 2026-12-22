@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=10cm, height=6.5cm,
+    xlabel={$t$ (s)}, ylabel={$x$ (cm)},
+    xmin=0, xmax=10, ymin=-5, ymax=5,
+    grid=major, legend pos=north east
+  ]
+    \addplot[blue, thick, domain=0:10, samples=200] {4*exp(-0.25*x)*cos(deg(3*x))};
+    \addlegendentry{amortiguado}
+    \addplot[red, dashed, domain=0:10] {4*exp(-0.25*x)};
+    \addlegendentry{envolvente}
+    \addplot[red, dashed, domain=0:10, forget plot] {-4*exp(-0.25*x)};
+  \end{axis}
+\end{tikzpicture}

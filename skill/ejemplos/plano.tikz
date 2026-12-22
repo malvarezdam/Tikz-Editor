@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth, fuerza/.style={->, very thick}]
+  \draw[fill=gray!20, thick] (0,0) -- (6,0) -- (6,3.464) -- cycle;
+  \draw (1,0) arc[start angle=0, end angle=30, radius=1];
+  \node at (1.35,0.35) {$\theta$};
+  \node[draw, thick, fill=blue!15, minimum width=1.4cm, minimum height=1cm, rotate=30] at (3.214,2.433) {};
+  \fill (3.214,2.433) circle (1.5pt);
+  \node at (3.6,2.4) {$m$};
+  \draw[fuerza, red!80!black] (3.214,2.433) -- +(0,-2) node[right] {$m\vec g$};
+  \draw[fuerza, green!50!black] (3.214,2.433) -- +(120:1.9) node[above] {$\vec N$};
+  \draw[fuerza, blue!80!black] (3.82,2.783) -- +(30:1.4) node[above left] {$\vec T$};
+\end{tikzpicture}
