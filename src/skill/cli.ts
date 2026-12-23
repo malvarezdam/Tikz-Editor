@@ -10,6 +10,7 @@ import { serializeDoc } from '@/io/file'
 import { texDocument } from '@/io/texdoc'
 import { findSymbols } from '@/symbols/library'
 import { exportTikz } from '@/tikz/export'
+import { picDef } from '@/tikz/symbols'
 import { EN } from '../shared/en'
 import { getLang, setLang, tr } from '../shared/i18n'
 import { lint } from './lint'
@@ -20,6 +21,7 @@ declare const __LANG__: 'es' | 'en'
 const HELP = {
   es: `tikzfig: figuras TikZ con el motor de TikZ Editor
   symbols [palabras]        símbolos de la biblioteca: nombre, tamaño y terminales
+  symbols --defs [palabras] definiciones \\pic de esos símbolos, para usarlos sin este programa
   build <entrada.tikz>      limpia el código, lo repasa y crea .tikz, .tex, .tikzdoc, .pdf y .png
     -o <base>               ruta de salida sin extensión (por defecto, la de la entrada con «_fig»)
     --scale <n>             multiplica las medidas (no las letras)
@@ -28,6 +30,7 @@ const HELP = {
     --check                 solo repasa: no escribe nada`,
   en: `tikzfig: TikZ figures with the TikZ Editor engine
   symbols [words]           library symbols: name, size and pins
+  symbols --defs [words]    \\pic definitions of those symbols, to use them without this program
   build <input.tikz>        cleans the code, checks it and creates .tikz, .tex, .tikzdoc, .pdf and .png
     -o <base>               output path without extension (default: the input's, plus "_fig")
     --scale <n>             multiplies the lengths (not the fonts)
@@ -42,14 +45,18 @@ function fail(msg: string): never {
   process.exit(1)
 }
 
-function symbols(words: string): void {
+function symbols(words: string, defs = false): void {
   const num = (v: number): string => String(v).replace(/^(-?)0\./, '$1.')
   const groups = findSymbols(words)
   if (groups.length === 0) return print(tr('No hay ningún símbolo con ese nombre.'))
   for (const g of groups) {
-    print(`# ${tr(g.name)}`)
+    print(`${defs ? '%' : '#'} ${tr(g.name)}`)
     for (const s of g.items) {
       const pins = Object.entries(s.pins).map(([k, [x, y]]) => `${k}(${num(x)},${num(y)})`)
+      if (defs) {
+        print(`${picDef(s.id, true)},`)
+        continue
+      }
       const name = getLang() === 'en' ? (EN[s.name] ?? s.name) : s.name
       print(`${s.id} | ${name} | ${num(s.w)}x${num(s.h)} | ${pins.join(' ')}`)
     }
@@ -168,7 +175,7 @@ function build(args: string[]): void {
 setLang(__LANG__)
 const [cmd, ...rest] = process.argv.slice(2)
 try {
-  if (cmd === 'symbols') symbols(rest.join(' '))
+  if (cmd === 'symbols') symbols(rest.filter((w) => w !== '--defs').join(' '), rest.includes('--defs'))
   else if (cmd === 'build') build(rest)
   else print(HELP[getLang()])
 } catch (e) {
