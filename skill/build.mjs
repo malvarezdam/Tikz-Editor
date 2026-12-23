@@ -24,6 +24,7 @@ for (const lang of ['es', 'en']) {
     }
   })
   await copyFile(join('skill', lang, 'SKILL.md'), join(out, 'SKILL.md'))
+  await copyFile('LICENSE', join(out, 'LICENSE'))
   await cp('skill/ejemplos', join(out, 'ejemplos'), { recursive: true })
   await copyFile(join('skill', lang, NAMES[lang]), join(out, NAMES[lang]))
 }

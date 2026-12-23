@@ -83,3 +83,7 @@ The code is in `src/`: `main` and `preload` (Electron), `renderer/src` (the inte
 a symbol, one entry in `src/renderer/src/symbols/library.ts` is enough for the gallery, the canvas, the code and the importer.
 
 Texts are written in Spanish with `tr('…')` and their English version goes in `src/shared/en.ts`; a test warns if one is missing.
+
+## License
+
+[MIT](LICENSE): you may use, modify and share it as long as you keep the copyright notice.

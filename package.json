@@ -2,6 +2,7 @@
   "name": "tikz-editor",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Editor gráfico de escritorio que exporta figuras a TikZ y pgfplots",
   "main": "out/main/index.js",
   "scripts": {

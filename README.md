@@ -82,3 +82,7 @@ El código está en `src/`: `main` y `preload` (Electron) y `renderer/src` (la i
 entrada en `src/renderer/src/symbols/library.ts`: sirve para la galería, el lienzo, el código y la importación.
 
 Los textos se escriben en español con `tr('…')` y su versión inglesa va en `src/shared/en.ts`; un test avisa si falta alguna.
+
+## Licencia
+
+[MIT](LICENSE): puedes usarlo, modificarlo y compartirlo si conservas el aviso de autoría.
